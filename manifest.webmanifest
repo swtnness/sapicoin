@@ -1,6 +1,6 @@
 {
-  "name": "Alerta Dólar COP",
-  "short_name": "Dólar",
+  "name": "Sapicoin",
+  "short_name": "Sapicoin",
   "description": "Suena cuando el dólar sube o baja frente al peso colombiano.",
   "lang": "es-CO",
   "start_url": "./",

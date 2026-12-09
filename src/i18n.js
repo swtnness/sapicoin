@@ -19,9 +19,9 @@
 
   var DICT = {
     es: {
-      'app.title': 'Dólar · Alerta COP',
+      'app.title': 'Sapicoin · Alerta USD → COP',
       'app.desc': 'Suena cuando el dólar sube o baja frente al peso colombiano.',
-      'head.h1': 'Dólar',
+      'head.h1': 'Sapicoin',
       'status.stopped': 'Detenido', 'status.live': 'En vivo',
       'price.label': 'Precio actual',
       'upd.none': 'Sin iniciar',
@@ -66,9 +66,9 @@
     },
 
     en: {
-      'app.title': 'Dollar · COP Alert',
+      'app.title': 'Sapicoin · USD → COP Alert',
       'app.desc': 'Rings when the dollar goes up or down against the Colombian peso.',
-      'head.h1': 'Dollar',
+      'head.h1': 'Sapicoin',
       'status.stopped': 'Stopped', 'status.live': 'Live',
       'price.label': 'Current price',
       'upd.none': 'Not started',
@@ -113,9 +113,9 @@
     },
 
     pt: {
-      'app.title': 'Dólar · Alerta COP',
+      'app.title': 'Sapicoin · Alerta USD → COP',
       'app.desc': 'Toca quando o dólar sobe ou desce em relação ao peso colombiano.',
-      'head.h1': 'Dólar',
+      'head.h1': 'Sapicoin',
       'status.stopped': 'Parado', 'status.live': 'Ao vivo',
       'price.label': 'Preço atual',
       'upd.none': 'Não iniciado',
@@ -160,9 +160,9 @@
     },
 
     fr: {
-      'app.title': 'Dollar · Alerte COP',
+      'app.title': 'Sapicoin · Alerte USD → COP',
       'app.desc': 'Sonne quand le dollar monte ou baisse face au peso colombien.',
-      'head.h1': 'Dollar',
+      'head.h1': 'Sapicoin',
       'status.stopped': 'Arrêté', 'status.live': 'En direct',
       'price.label': 'Prix actuel',
       'upd.none': 'Pas démarré',

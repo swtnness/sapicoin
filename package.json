@@ -1,5 +1,5 @@
 {
-  "name": "alerta-monedas",
+  "name": "sapicoin",
   "version": "0.2.0",
   "description": "PWA que suena cuando el dólar sube o baja frente al peso colombiano (COP), con sapito mascota.",
   "license": "MIT",

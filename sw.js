@@ -1,5 +1,5 @@
 /* Service worker: deja la app instalable y funcionando sin conexión (la interfaz; el precio sí necesita internet). */
-var CACHE = 'dolar-alerta-v3';
+var CACHE = 'sapicoin-v4';
 var SHELL = [
   './', 'index.html', 'manifest.webmanifest',
   'src/style.css', 'src/logic.js', 'src/i18n.js', 'src/store.js', 'src/sounds.js',

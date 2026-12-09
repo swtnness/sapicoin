@@ -1,10 +1,10 @@
-# Alerta Monedas
+# Sapicoin
 
 <img src="icons/icon-192.png" width="96" alt="Sapito sacando la lengua con una moneda encima">
 
 Una web que suena cuando el dólar sube y suena distinto cuando baja, en pesos colombianos. Por ahora solo USD → COP, la idea es meterle más monedas después. Tiene un sapito que camina por la pantalla 🐸
 
-Demo: https://swtnness.github.io/alerta-monedas/
+Demo: https://swtnness.github.io/sapicoin/
 
 Se puede instalar como app en el celular (Agregar a pantalla de inicio). Está hecha con HTML, CSS y JavaScript normal, sin frameworks ni build.
 
@@ -23,8 +23,8 @@ Para precio casi en vivo usa Twelve Data, que pide una clave gratis (twelvedata.
 ## Correrla
 
 ```bash
-git clone https://github.com/swtnness/alerta-monedas.git
-cd alerta-monedas
+git clone https://github.com/swtnness/sapicoin.git
+cd sapicoin
 npx serve .
 ```
 

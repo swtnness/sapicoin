@@ -1,8 +1,8 @@
 /* Service worker: deja la app instalable y funcionando sin conexión (la interfaz; el precio sí necesita internet). */
-var CACHE = 'dolar-alerta-v2';
+var CACHE = 'dolar-alerta-v3';
 var SHELL = [
   './', 'index.html', 'manifest.webmanifest',
-  'src/style.css', 'src/logic.js', 'src/store.js', 'src/sounds.js',
+  'src/style.css', 'src/logic.js', 'src/i18n.js', 'src/store.js', 'src/sounds.js',
   'src/sources.js', 'src/frog.js', 'src/app.js',
   'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'
 ];

@@ -5,7 +5,8 @@ window.DolarStore = (function () {
   var K = { settings: 'da.settings', history: 'da.history', targets: 'da.targets', log: 'da.log' };
   var DEFAULTS = {
     source: 'twelve', apikey: '', interval: 60, threshold: 1,
-    notifications: true, sound: true, wake: false
+    notifications: true, sound: true, wake: false,
+    lang: '' // vacío = usar el idioma del navegador
   };
   var DAY = 86400000;
 

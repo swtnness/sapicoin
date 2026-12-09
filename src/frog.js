@@ -119,7 +119,7 @@ window.DolarFrog = (function () {
     clearTimeout(stateTimer);
     var happy = kind === 'down' || kind === 'target';
     el.frog.className = 'frog ' + (happy ? 'happy' : 'alert');
-    say(text || (happy ? '¡Bajó! 🎉' : '¡Subió! 😱'), 3200);
+    say(text || window.DolarI18n.t(happy ? 'frog.down' : 'frog.up'), 3200);
     queue.length = 0;
     cur = null;
     queue.push({ dx: 0, H: 26, dur: 440 }, { dx: 0, H: 26, dur: 440 });
@@ -128,7 +128,7 @@ window.DolarFrog = (function () {
   }
 
   function tap() {
-    say('¡Croac!', 1200);
+    say(window.DolarI18n.t('frog.croak'), 1200);
     queue.push({ dx: 0, H: 20, dur: 380 });
     if (onTap) onTap();
   }

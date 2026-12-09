@@ -1,0 +1,11 @@
+{
+  "name": "alerta-monedas",
+  "version": "0.2.0",
+  "description": "PWA que suena cuando el dólar sube o baja frente al peso colombiano (COP), con sapito mascota.",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "npx serve .",
+    "test": "node --test"
+  }
+}

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Dólar · Alerta COP</title>
+  <meta name="description" content="Suena cuando el dólar sube o baja frente al peso colombiano.">
+  <meta name="theme-color" content="#F4EEE2">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Dólar">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<main>
+  <header class="head">
+    <div>
+      <h1>Dólar</h1>
+      <p>USD → COP</p>
+    </div>
+    <span class="pill" id="status"><i></i><span id="statusText">Detenido</span></span>
+  </header>
+
+  <!-- Precio + gráfica -->
+  <section class="card">
+    <div class="label">Precio actual</div>
+    <div class="price"><span id="price">—</span><small>COP</small></div>
+    <span class="delta" id="delta"></span>
+    <div class="updated" id="updated">Sin iniciar</div>
+    <div class="err" id="err" role="alert"></div>
+
+    <div class="chart-wrap">
+      <canvas id="chart"></canvas>
+      <div class="chart-empty" id="chartEmpty">Aquí aparece la gráfica cuando haya al menos dos lecturas</div>
+    </div>
+    <div class="chart-scale"><span id="chartMin"></span><span id="chartMax"></span></div>
+
+    <div class="seg" id="rangeSeg">
+      <button data-ms="3600000" class="on">1 h</button>
+      <button data-ms="86400000">24 h</button>
+      <button data-ms="604800000">7 días</button>
+    </div>
+  </section>
+
+  <!-- Acciones -->
+  <div class="actions">
+    <button class="btn" id="toggle">Iniciar</button>
+    <div class="btn-row">
+      <button class="btn sec" id="testUp">🔔 Sonido sube</button>
+      <button class="btn sec" id="testDown">🔔 Sonido baja</button>
+    </div>
+  </div>
+
+  <!-- Alertas por precio objetivo -->
+  <section class="group">
+    <h2 class="group-title">Alertas de precio</h2>
+    <div class="list" id="targetList"></div>
+    <div class="list" style="margin-top:10px">
+      <div class="row add-target">
+        <div class="seg" id="dirSeg">
+          <button data-dir="above" class="on">Sube a</button>
+          <button data-dir="below">Baja a</button>
+        </div>
+        <input type="number" id="targetPrice" inputmode="decimal" placeholder="3.600" step="any" min="0">
+        <button class="add-btn" id="addTarget">Agregar</button>
+      </div>
+    </div>
+    <p class="footnote">Suena una sola vez al cruzar el precio. Después se apaga; puedes volver a activarla con el interruptor.</p>
+  </section>
+
+  <!-- Ajustes -->
+  <section class="group">
+    <h2 class="group-title">Ajustes</h2>
+    <div class="list">
+      <label class="row"><span>Fuente</span>
+        <select id="source">
+          <option value="twelve">Twelve Data (casi en vivo)</option>
+          <option value="trm">TRM oficial (diaria)</option>
+          <option value="frankfurter">Frankfurter (diaria)</option>
+          <option value="sim">Simulación</option>
+        </select>
+      </label>
+      <label class="row" id="keyRow"><span>Clave API</span>
+        <input type="password" id="apikey" placeholder="Pegar clave" autocomplete="off" autocapitalize="off" spellcheck="false">
+      </label>
+      <label class="row"><span>Revisar cada</span>
+        <select id="interval">
+          <option value="5">5 segundos</option>
+          <option value="15">15 segundos</option>
+          <option value="30">30 segundos</option>
+          <option value="60">1 minuto</option>
+          <option value="300">5 minutos</option>
+          <option value="900">15 minutos</option>
+        </select>
+      </label>
+      <label class="row"><span>Avisar si cambia ≥</span>
+        <input type="number" id="threshold" inputmode="decimal" step="0.5" min="0">
+        <span class="unit">COP</span>
+      </label>
+      <label class="row"><span>Sonido</span>
+        <span class="switch"><input type="checkbox" id="sound"><i></i></span>
+      </label>
+      <label class="row"><span>Notificaciones</span>
+        <span class="switch"><input type="checkbox" id="notifications"><i></i></span>
+      </label>
+      <label class="row"><span>Mantener pantalla encendida</span>
+        <span class="switch"><input type="checkbox" id="wake"><i></i></span>
+      </label>
+    </div>
+    <p class="footnote" id="sourceNote"></p>
+  </section>
+
+  <!-- Historial -->
+  <section class="group">
+    <h2 class="group-title">Últimos avisos</h2>
+    <div class="list" id="logList"></div>
+    <div class="list" style="margin-top:10px">
+      <button class="link" id="clearAll">Borrar historial</button>
+    </div>
+  </section>
+
+  <p class="footnote" style="text-align:center;margin-top:26px">
+    Toca al sapito 🐸 · Deja la app abierta para que siga avisando
+  </p>
+</main>
+
+<div id="pond"></div>
+
+<script src="src/logic.js"></script>
+<script src="src/store.js"></script>
+<script src="src/sounds.js"></script>
+<script src="src/sources.js"></script>
+<script src="src/frog.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>
